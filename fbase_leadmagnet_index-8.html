@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FBASE — Инвестиционный лид-магнит</title>
+  <style>
+    :root{
+      --bg:#0b0b0c; --card:#121214; --muted:#a7a7ad; --text:#ffffff;
+      --accent:#38e6a7; --accent2:#7ad7ff; --stroke:#232327; --thumb:#ffffff;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
+      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
+    .wrap{max-width:1000px;margin:0 auto;padding:24px}
+    header{border:1px solid var(--stroke);background: radial-gradient(80% 130% at 10% 0%, rgba(56,230,167,0.15) 0%, rgba(10,10,11,0) 50%), radial-gradient(80% 130% at 100% 0%, rgba(122,215,255,0.12) 0%, rgba(10,10,11,0) 60%), var(--card);border-radius:18px;padding:28px 28px 22px}
+    .brand{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+    .logo{width:36px;height:36px;border-radius:8px;background: linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:800;color:#0b0b0c;letter-spacing:0.5px}
+    h1{margin:0;font-size:28px}
+    .sub{color:var(--muted);margin-top:6px}
+    .grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:22px;margin-top:22px}
+    @media (max-width:900px){.grid{grid-template-columns:1fr}}
+    .card{border:1px solid var(--stroke);background:var(--card);border-radius:16px;padding:18px}
+    .pill{display:inline-block;border:1px solid var(--stroke);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:13px}
+    .row{display:flex;justify-content:space-between;margin-top:6px;color:var(--muted);font-size:12px}
+    .money{font-weight:700;font-size:24px;margin-top:8px}
+    .choice{margin-top:14px;border-top:1px dashed var(--stroke);padding-top:14px}
+    .choice h3{margin:0 0 6px 0}
+    .cta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{cursor:pointer;border:1px solid var(--stroke);background:#fff;color:#0b0b0c;border-radius:12px;padding:12px 16px;font-weight:700}
+    .btn.alt{background:transparent;color:#fff}
+    form{display:grid;gap:10px;margin-top:10px}
+    input,textarea{width:100%;background:#0f0f11;border:1px solid var(--stroke);border-radius:10px;padding:12px;color:#fff}
+    small{color:var(--muted)}
+    footer{margin-top:26px;color:var(--muted);font-size:12px;text-align:center}
+
+    .nls{margin-top:10px;user-select:none}
+    .nls-track{
+      position:relative;width:100%;height:14px;border-radius:10px;overflow:hidden;
+      border:1px solid var(--stroke);background:var(--card)
+    }
+    .nls-seg{position:absolute;top:0;bottom:0;background:linear-gradient(90deg,var(--accent),var(--accent2));opacity:.22}
+    /* 9 равных сегментов по ~11.111% */
+    .nls-seg.s1{left:0%;width:11.111%}
+    .nls-seg.s2{left:11.111%;width:11.111%}
+    .nls-seg.s3{left:22.222%;width:11.111%}
+    .nls-seg.s4{left:33.333%;width:11.111%}
+    .nls-seg.s5{left:44.444%;width:11.111%}
+    .nls-seg.s6{left:55.555%;width:11.111%}
+    .nls-seg.s7{left:66.666%;width:11.111%}
+    .nls-seg.s8{left:77.777%;width:11.111%}
+    .nls-seg.s9{left:88.888%;width:11.112%}
+    .nls-thumb{
+      position:absolute;top:50%;transform:translate(-50%,-50%);
+      width:28px;height:28px;border-radius:50%;background:var(--thumb);
+      border:3px solid #0b0b0c;box-shadow:0 0 0 3px rgba(56,230,167,0.35);cursor:pointer
+    }
+    .nls-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:6px}
+    .visually-hidden{position:absolute !important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+    .disclaimer{border-top:1px solid var(--stroke);margin-top:40px;padding-top:16px;color:var(--muted);font-size:13px;line-height:1.6;background:rgba(255,255,255,0.03);border-radius:12px;padding:20px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">FB</div>
+        <div>
+          <div class="pill">FBASE • сеть спортивно-досуговых центров</div>
+          <h1>Подберите формат участия по размеру инвестиций</h1>
+          <p class="sub">Сдвигайте ползунок — и увидите ваши возможности.</p>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <div class="pill">Размер инвестиций</div>
+          <div class="nls" id="nls">
+            <div class="nls-track" id="track">
+              <div class="nls-seg s1"></div><div class="nls-seg s2"></div><div class="nls-seg s3"></div>
+              <div class="nls-seg s4"></div><div class="nls-seg s5"></div><div class="nls-seg s6"></div>
+              <div class="nls-seg s7"></div><div class="nls-seg s8"></div><div class="nls-seg s9"></div>
+              <div class="nls-thumb" id="thumb" role="slider" tabindex="0"></div>
+            </div>
+            <div class="nls-labels"><span>0 ₽</span><span>300 000 000 ₽ и более</span></div>
+          </div>
+          <div class="money" id="money">0 ₽</div>
+          <div class="choice" id="choice">
+            <h3>Ваш формат участия</h3>
+            <p>Начни двигать ползунок, чтобы увидеть свои возможности.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pill">Заинтересовало?</div>
+          <h2 style="margin:10px 0 8px 0;font-size:20px;">Оставляй заявку</h2>
+          <form id="lead">
+            <input type="text" name="name" placeholder="Имя" required>
+            <input type="tel" name="phone" placeholder="Телефон / WhatsApp" required>
+            <input type="email" name="email" placeholder="Email (необязательно)">
+            <textarea name="note" rows="3" placeholder="Кратко: город, формат, сумма (опционально)"></textarea>
+            <div class="cta">
+              <button class="btn" type="submit">Оставить заявку</button>
+              <a class="btn alt" href="mailto:invest@fbase.club?subject=Инвестиции в FBASE&body=Здравствуйте! Хочу обсудить участие.">Написать на Email</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </header>
+
+    <div class="disclaimer">
+      ⚠️ <strong>Дисклеймер:</strong> Настоящая информация предназначена для предварительного ознакомления и не является предложением о продаже ценных бумаг или публичной офертой. Инвестиции в частные проекты сопряжены с рисками, включая риск потери вложенных средств. Перед принятием инвестиционного решения рекомендуется получить независимую консультацию.
+    </div>
+
+    <footer>© FBASE, 2025 • Информационный сайт. Не является офертой.</footer>
+  </div>
+
+  <script>
+    const thumb=document.getElementById('thumb');
+    const track=document.getElementById('track');
+    const money=document.getElementById('money');
+    const choice=document.getElementById('choice');
+    const fmt=n=>new Intl.NumberFormat('ru-RU').format(Number(n));
+
+    // 9 равных сегментов (по ширине), диапазоны значений из ТЗ
+    const segs=[
+      {v0:0, v1:10000, step:1000},             // 0–10k → 1k
+      {v0:10000, v1:100000, step:10000},       // 10k–100k → 10k
+      {v0:100000, v1:1000000, step:100000},    // 100k–1m → 100k
+      {v0:1000000, v1:10000000, step:1000000}, // 1m–10m → 1m
+      {v0:10000000, v1:20000000, step:10000000}, // 10m–20m → 10m
+      {v0:20000000, v1:50000000, step:10000000}, // 20m–50m → 10m
+      {v0:50000000, v1:100000000, step:10000000}, // 50m–100m → 10m
+      {v0:100000000, v1:250000000, step:10000000}, // 100m–250m → 10m
+      {v0:250000000, v1:300000000, step:10000000}  // 250m–300m → 10m
+    ];
+    const segWidth=1/segs.length;
+    const cum=[0];for(let i=0;i<segs.length;i++){cum.push(cum[i]+segWidth);}
+
+    function snapToStep(v, step, min, max){
+      const snapped = Math.round(v/step)*step;
+      return Math.max(min, Math.min(max, snapped));
+    }
+
+    function valueFromRatio(r){
+      r=Math.min(1,Math.max(0,r));
+      let i=Math.min(segs.length-1, Math.floor(r/segWidth));
+      const start=cum[i], end=cum[i+1], local=(r-start)/(end-start);
+      const raw=segs[i].v0+(segs[i].v1-segs[i].v0)*local;
+      return snapToStep(raw, segs[i].step, segs[i].v0, segs[i].v1);
+    }
+    function ratioFromValue(v){
+      v=Math.max(0,Math.min(300000000,Number(v)));
+      for(let i=0;i<segs.length;i++){
+        const {v0,v1}=segs[i];
+        if(v<=v1||i===segs.length-1){
+          const local=(v-v0)/(v1-v0);
+          return cum[i]+segWidth*local;
+        }
+      }return 0;
+    }
+    function setThumbByValue(v){
+      const r=ratioFromValue(v);
+      const x=r*track.clientWidth;
+      thumb.style.left=x+'px';
+      money.textContent=fmt(v)+' ₽';
+      updateChoice(v);
+    }
+
+    function currentStep(v){
+      for (const s of segs){ if (v>=s.v0 && v<=s.v1) return s.step; }
+      return 1000;
+    }
+
+    function updateChoice(v){
+      const n=Number(v);
+      let text='Начни двигать ползунок, чтобы увидеть свои возможности.';
+      if(n>=0 && n<10000) text='Приходи играть в футбол или падел на разовую Тренировку';
+      else if(n>=10000 && n<100000) text='Купи Абонемент в фбейз (аренда и тренировки по футболу и паделу)';
+      else if(n>=100000 && n<1000000) text='Отнеси деньги в банк и положи во вклад';
+      else if(n>=1000000 && n<10000000) text='Займ по 24-30% в спортивные центры Fbase';
+      else if(n>=10000000 && n<20000000) text='Конвертируемый займ под 24% в долю в группе компаний Fbase';
+      else if(n>=20000000 && n<50000000) text='Доля в одном из комплексов Fbase';
+      else if(n>=50000000 && n<100000000) text='Инвестиции в строительство небольшого комплекса Fbase с окупаемостью 3-4 года';
+      else if(n>=100000000 && n<250000000) text='Инвестиции в строительство большого комплекса Fbase с окупаемостью 3-4 года';
+      else if(n>=250000000) text='Стратегические инвестиции в сеть спортивно-досуговых центров Fbase с окупаемостью 3-4 года и капитализацией';
+      choice.querySelector('p').textContent=text;
+    }
+
+    // Drag behavior
+    let dragging=false;
+    function setFromClientX(x){
+      const rect=track.getBoundingClientRect();
+      const r=Math.min(1,Math.max(0,(x-rect.left)/rect.width));
+      setThumbByValue(valueFromRatio(r));
+    }
+    track.addEventListener('mousedown',e=>{dragging=true;setFromClientX(e.clientX);});
+    window.addEventListener('mousemove',e=>{if(dragging)setFromClientX(e.clientX);});
+    window.addEventListener('mouseup',()=>dragging=false);
+    track.addEventListener('touchstart',e=>{dragging=true;setFromClientX(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchmove',e=>{if(dragging)setFromClientX(e.touches[0].clientX);},{passive:true});
+    window.addEventListener('touchend',()=>dragging=false);
+
+    // Keyboard: step depends on current segment
+    thumb.addEventListener('keydown',e=>{
+      const text=money.textContent||'0';
+      let v=parseInt(text.replace(/\D/g,''))||0;
+      const step=currentStep(v);
+      if(e.key==='ArrowRight') v+=step;
+      if(e.key==='ArrowLeft') v-=step;
+      v=Math.max(0,Math.min(300000000,v));
+      // ensure snapped to current step in its segment
+      v=snapToStep(v, currentStep(v), 0, 300000000);
+      setThumbByValue(v);
+    });
+
+    // Init
+    window.addEventListener('resize',()=>setThumbByValue(0));
+    setThumbByValue(0);
+  </script>
+</body>
+</html>
